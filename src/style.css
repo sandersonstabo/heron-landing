@@ -3,8 +3,17 @@
 html { background: #cccdc3; }
 body { position: relative; margin: 0; height: 100dvh; overflow: hidden; }
 main { position: absolute; top: var(--padding); left: var(--left); width: var(--width); height: var(--height); padding-top: calc(var(--height) - var(--bird)); overflow: auto; color: #22282a; font: 19px/1.6 Georgia, Gelasio, "Times New Roman", serif; }
-h1 { margin: 0 0 1.1em; font-size: 32px; font-weight: 400; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+h1 { margin: 0 0 .7em; font-size: 28px; font-weight: 400; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
 p { margin: 0 0 1em; max-width: 31em; text-wrap: pretty; }
+@property --hundredths { syntax: "<integer>"; inherits: false; initial-value: 38; }
+.number { position: relative; margin: 0 0 .12em -.04em; width: max-content; font-size: clamp(110px, 25vh, 230px); line-height: 1; letter-spacing: -.045em; cursor: default; }
+.number span { color: transparent; }
+.number::after { content: "0." counter(hundredths, decimal-leading-zero) "s"; counter-reset: hundredths var(--hundredths); position: absolute; left: 0; top: 0; animation: build .38s linear .7s backwards; }
+.number:hover::after { animation: rebuild .38s linear .15s backwards; }
+@keyframes build { from { --hundredths: 0; } to { --hundredths: 38; } }
+@keyframes rebuild { from { --hundredths: 0; } to { --hundredths: 38; } }
+.claim { font-size: 1.26em; line-height: 1.4; }
+.note { font-size: .76em; opacity: .75; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible { outline: 2px solid; outline-offset: 4px; }
@@ -16,7 +25,9 @@ img { position: absolute; left: 50%; translate: -54%; height: 100%; width: auto;
   :root { --room: 100%; --bird: max(38dvh, 250px); }
   body { display: flex; flex-direction: column; height: auto; min-height: 100dvh; overflow: visible; }
   main { position: static; width: auto; height: auto; padding: clamp(24px, 7vw, 72px) clamp(20px, 7vw, 72px) 20px; font-size: clamp(17px, 2.500vw, 22px); }
-  h1 { font-size: clamp(23px, 6.400vw, 40px); }
+  h1 { font-size: clamp(22px, 6vw, 38px); }
+  .number { font-size: 33vw; }
   figure { position: relative; right: auto; bottom: auto; flex: none; margin: auto 0 var(--padding); }
   img { left: auto; right: 14%; translate: none; }
 }
+@media (prefers-reduced-motion: reduce) { .number::after { animation: none !important; } }
