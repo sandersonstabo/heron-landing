@@ -2,7 +2,6 @@ use plain
 use html"page.html" as page
 use plain"style.css" as style
 use plain"art/paper.svg" as paper
-use plain"art/edge.svg" as edge
 use plain"art/water.svg" as water
 use plain"art/heron.svg" as heron
 use plain"icon.svg" as icon
@@ -34,7 +33,6 @@ file_at : Text → Maybe File
   "/page.css"   ↦ Some sheet
   "/icon.svg"   ↦ Some icon_file
   "/paper.svg"  ↦ Some paper_file
-  "/edge.svg"   ↦ Some edge_file
   "/water.svg"  ↦ Some water_file
   "/heron.svg"  ↦ Some heron_file
   _             ↦ None
@@ -42,7 +40,6 @@ file_at : Text → Maybe File
 sheet      = file "text/css; charset=utf-8" style
 icon_file  = painting icon
 paper_file = painting paper
-edge_file  = painting edge
 water_file = painting water
 heron_file = painting heron
 

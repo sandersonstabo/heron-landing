@@ -2,12 +2,9 @@
 * { box-sizing: border-box; }
 html { background: #fff; }
 body { position: relative; margin: 0; height: 100dvh; overflow: hidden; }
-main { position: absolute; isolation: isolate; top: var(--padding); left: var(--left); width: var(--width); height: var(--height); }
-main::before, main::after { content: ""; position: absolute; inset: 0; z-index: -1; }
-main::before { background: url("/paper.svg") center / cover; mask: linear-gradient(to right, transparent 1%, #000 8%, #000 92%, transparent 99%), linear-gradient(transparent 1%, #000 6%, #000 94%, transparent 99%); mask-composite: intersect; }
-main::after { --edge: calc(var(--height) * .16); border: var(--edge) solid transparent; border-image: url("/edge.svg") 280 / var(--edge) / 0 round; mix-blend-mode: multiply; }
+main { position: absolute; top: var(--padding); left: var(--left); width: var(--width); height: var(--height); background: url("/paper.svg") center / 100% 100% no-repeat; }
 figure { position: absolute; isolation: isolate; right: 0; bottom: var(--padding); width: var(--room); height: var(--bird); margin: 0; }
-figure::before { content: ""; position: absolute; left: 3%; right: 0; top: 75.200%; bottom: 0; background: url("/water.svg") center / 100% 100% no-repeat; opacity: .72; mask: linear-gradient(to right, transparent, #000 22%, #000 70%, transparent); }
+figure::before { content: ""; position: absolute; left: 3%; right: 0; top: 75.200%; bottom: 0; background: url("/water.svg") center / 100% 100% no-repeat; mask: linear-gradient(to right, transparent, #000 22%, #000 70%, transparent); }
 img { position: absolute; left: 50%; translate: -54%; height: 100%; width: auto; mix-blend-mode: multiply; }
 
 @media (max-aspect-ratio: 1/1) {
