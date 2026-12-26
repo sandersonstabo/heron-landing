@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Heron, a language of functions and machines</title>
+    <meta name="description" content="Heron is a programming language of functions and machines. It compiles itself straight to x86-64 machine code, without LLVM or a garbage collector.">
+    <meta name="theme-color" content="#c8d8d6">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header class=⟨scene : Text⟩>
+      <div class="sky">
+        <div class="intro">
+          <h1>Heron</h1>
+          <p class="lead">A programming language of functions and machines.</p>
+          <p>It compiles itself straight to x86-64 machine code. There is no LLVM, no garbage collector and no <code>unsafe</code>.</p>
+        </div>
+      </div>
+      <div class="bird" id="bird" aria-hidden="true">
+        <svg viewBox="0 0 640 1132">
+          <defs>
+            <g id="heron">
+              <path class="leg" d="M262 410L268 470L262 566M292 408L304 474L300 566"></path>
+              <path class="neck" d=⟨neck : Text⟩></path>
+              <path class="body" d="M352 300C362 352 330 408 262 420C206 430 150 444 92 478C118 430 140 392 176 352C216 306 292 262 352 300Z"></path>
+              <path class="wing" d="M318 304C322 352 280 392 222 404C176 414 128 436 74 486C96 430 128 380 172 346C214 312 270 288 318 304Z"></path>
+              <path class="plume" d="M214 384C172 400 138 420 108 446M246 366C200 380 160 400 128 424"></path>
+              <g class="head" transform=⟨head : Text⟩>
+                <path class="crest" d="M6 -14C-20 -20 -52 -10 -84 14C-50 0 -22 0 8 -2Z"></path>
+                <path class="skull" d="M-16 4C-16 -14 2 -21 20 -18C32 -16 42 -9 48 -4L48 7C34 16 -14 24 -16 4Z"></path>
+                <path class="crest" d="M-14 -4C0 -20 24 -20 36 -10C20 -10 4 -6 -14 -4Z"></path>
+                <path class="bill" d="M42 -7L146 7L44 9Z"></path>
+                <circle class="eye" cx="30" cy="-4" r="3.500"></circle>
+              </g>
+            </g>
+          </defs>
+          <g class="mirror"><use href="#heron"></use></g>
+          <use href="#heron"></use>
+          <g class="rings"><ellipse cx="534" cy="566" rx="52" ry="8"></ellipse><ellipse cx="534" cy="566" rx="92" ry="15"></ellipse></g>
+        </svg>
+      </div>
+      <div class="water">
+        <div class="program">
+          ⟨listing : Html⟩
+          <div class="play">
+            <nav aria-label="Send the heron something">
+              <a href=⟨ripple : Text⟩>Send Ripple</a>
+              <a href=⟨shadow : Text⟩>Send Shadow</a>
+            </nav>
+            <p>The bird runs this program. Each click asks the server, which sends <code>hunt</code> everything the bird has seen and draws the last pose it gives.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="words">
+          <h2>Forget a rule, and it won’t build</h2>
+          <p>A machine must have a rule for every input in every state. Take out the last <code>Poised</code> rule above, and the compiler shows the shortest way to get stuck.</p>
+        </div>
+        ⟨forgotten⟩
+      </section>
+
+      <section>
+        <div class="words">
+          <h2>The signature says what it can touch</h2>
+          <p>This program can read files and print. It can’t open a connection, because <code>needs</code> doesn’t list one. The part after <code>✗</code> is how it can fail.</p>
+        </div>
+        ⟨reading⟩
+      </section>
+
+      <section>
+        <div class="words">
+          <h2>HTML is checked by the same compiler</h2>
+          <p>HTML, SQL, JSON and regular expressions are read while the program is compiled. A mistake is an ordinary error at the right column, and text from a visitor can never turn into markup or SQL.</p>
+        </div>
+        ⟨unclosed⟩
+      </section>
+
+      <section>
+        <div class="words">
+          <h2>Memory comes back when its last user is done</h2>
+          <p>Heron counts who holds each value, and the compiler removes most of the counting. When nobody else holds this list, <code>raised</code> writes the new one into the same memory.</p>
+        </div>
+        ⟨raising⟩
+      </section>
+
+      <section>
+        <div class="words">
+          <h2>Heron builds Heron</h2>
+          <p>The compiler is about 14,000 lines of Heron. These are its times on itself, always from scratch, on a Ryzen 7 9800X3D.</p>
+        </div>
+        <table>
+          <thead><tr><th scope="col">Command</th><th scope="col">Time</th><th scope="col">Memory</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">heron check</th><td>0.15 s</td><td>31 MB</td></tr>
+            <tr><th scope="row">heron build</th><td>0.38 s</td><td>128 MB</td></tr>
+            <tr><th scope="row">heron build --profile=release</th><td>0.99 s</td><td>297 MB</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="last">
+        <div class="words">
+          <h2>Not released yet</h2>
+          <p>Heron runs on 64-bit x86 Linux only. It has no TLS, no database client and no packages, and its theory is written down but not proved.</p>
+          <p>This site is written in it: one executable that holds the server, the page and the fonts, and sends no JavaScript.</p>
+          <p><a href="https://github.com/sandersonstabo/heron-landing">Read the source of this site</a></p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

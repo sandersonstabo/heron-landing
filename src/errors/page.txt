@@ -1,0 +1,7 @@
+[GUEST_WRONG]: `</p>` cannot stand here, because `<b>` is still open
+
+  page.html:3:29
+  3 |   <p>Welcome back, <b>friend</p>
+    |                             ^
+
+  means: The text is not correct in the language it is written in.

@@ -1,0 +1,8 @@
+gives raised
+
+raised : List ℤ → List ℤ
+  []        ↦ []
+  n ∷ rest  ↦ (n + 1) ∷ raised rest
+
+test raised
+  [1, 2, 3] ↦ [2, 3, 4]

@@ -1,0 +1,52 @@
+use bird
+use hunt
+use listing
+use plain
+use html"page.html" as page
+use plain"style.css" as style
+use plain"pose.css" as poses
+use plain"fonts.css" as fonts
+use plain"icon.svg" as icon
+use std/html
+use std/http
+use std/number as numbers
+
+main : List Text ⇝¹ 𝟙 ✗ Text needs listen, accept, receive, send, close, print
+  []            ⇒ ⇒ opened "127.0.0.1" 8080
+  [host, port]  ⇒ ⇒ opened host (numbers.whole port ▷ (n ↦ n; ✗ _ ✗ "the port must be a whole number\n"))
+  _             ⇒ ✗ "usage: heron-landing [host port]\n"
+
+opened : Text × ℤ ⇝¹ 𝟙 ✗ Text needs listen, accept, receive, send, close, print
+  host, port ⇒
+    ← "http://" ⧺ host ⧺ ":" ⧺ decimal port ⧺ "\n" @ print
+    ← (serve host port given respond = answered) ▷ (✗ e ✗ net_explained e)
+
+answered : Request ⇝¹ Response
+  request ⇒ ! routed request.path request
+
+routed : Text × Request → Response
+  "/", request     ↦ html_response 200 (landing (header request.query "saw" ▷ (Some words ↦ words; None ↦ "")))
+  "/style.css", _  ↦ kept "text/css; charset=utf-8" (fonts ⧺ style ⧺ poses)
+  "/icon.svg", _   ↦ kept "image/svg+xml" icon
+  _, _             ↦ not_found
+
+kept : Text × Text → Response
+  kind, body ↦ Response {status = 200, headers = [("content-type", kind), ("cache-control", "max-age=600")], body}
+
+landing : Text → Html
+  words ↦ page ("scene was-" ⧺ pose_name scene.was ⧺ " now-" ⧺ pose_name scene.now) scene.neck scene.head (program scene.rule) (next_after history "ripple") (next_after history "shadow")
+      where history = seen_from words,
+            scene = scene_after history
+
+next_after : List Seen × Text → Text
+  history, word ↦ "/?saw=" ⧺ join (map kept_history seen_name ⧺ [word]) "," ⧺ "#bird"
+      where kept_history = #history < 24 ▷ (True ↦ history; False ↦ [])
+
+seen_name : Seen → Text
+  Ripple  ↦ "ripple"
+  Shadow  ↦ "shadow"
+
+pose_name : Pose → Text
+  Stands   ↦ "stands"
+  Leans    ↦ "leans"
+  Strikes  ↦ "strikes"

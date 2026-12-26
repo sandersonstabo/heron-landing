@@ -1,0 +1,10 @@
+gives plain
+
+use std/list as lists
+
+plain : List Part → Text ✗ Flaw
+  parts ↦ join (lists.try_map parts raw) ""
+
+raw : Part → Text ✗ Flaw
+  Raw t     ↦ t
+  Hole _ _  ✗ Flaw 0 0 "plain text has no holes"

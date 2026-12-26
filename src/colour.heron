@@ -1,0 +1,29 @@
+gives coloured
+
+use std/html
+use std/list as lists
+
+small    = 'a'‥'z' ∪ "_"
+capital  = 'A'‥'Z' ∪ "ℤ𝟙"
+digit    = '0'‥'9'
+mark     = "⇝⇒⊣✗←▷↦→⊎∷⧺?!@=×¹:"
+keywords = ["use", "gives", "test", "needs", "when", "where", "given", "as"]
+
+coloured : Text → List Html
+  line ↦ cut line
+
+cut : Char ⇝ Html
+  Plain
+  Plain    ? ⊣                              ⇒ ⊣
+  Plain    ? '"'                            ⇒ Quoted "\""
+  Plain    ? (c ∈ small ∪ capital)          ⇒ Word (text c)
+  Plain    ? (c ∈ mark)                     ! html⟦<b>⟨text c⟩</b>⟧  ⇒ Plain
+  Plain    ? c                              ! html⟦⟨text c⟩⟧         ⇒ Plain
+  Word w   ? (c ∈ small ∪ capital ∪ digit)  ⇒ Word (w ⧺ text c)
+  Word w   ? _                              ! worded w               ⇒ Plain ↩
+  Quoted t ? '"'                            ! html⟦<q>⟨t⟩"</q>⟧      ⇒ Plain
+  Quoted t ? ⊣                              ! html⟦<q>⟨t⟩</q>⟧       ⇒ ⊣
+  Quoted t ? c                              ⇒ Quoted (t ⧺ text c)
+
+worded : Text → Html
+  w ↦ lists.any keywords (k ↦ k = w) ▷ (True ↦ html⟦<em>⟨w⟩</em>⟧; False ↦ html⟦⟨w⟩⟧)
