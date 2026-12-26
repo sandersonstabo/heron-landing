@@ -2,12 +2,21 @@
 * { box-sizing: border-box; }
 html { background: #cccdc3; }
 body { position: relative; margin: 0; height: 100dvh; overflow: hidden; }
-main { position: absolute; top: var(--padding); left: var(--left); width: var(--width); height: var(--height); overflow: auto; color: #22282a; }
+main { position: absolute; top: var(--padding); left: var(--left); width: var(--width); height: var(--height); padding-top: calc(var(--height) - var(--bird)); overflow: auto; color: #22282a; font: 19px/1.6 Georgia, Gelasio, "Times New Roman", serif; }
+h1 { margin: 0 0 1.1em; font-size: 32px; font-weight: 400; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+p { margin: 0 0 1em; max-width: 31em; text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid; outline-offset: 4px; }
 figure { position: absolute; right: 0; bottom: var(--padding); width: var(--room); height: var(--bird); margin: 0; }
 figure::before { content: ""; position: absolute; left: 3%; right: 0; top: 75.200%; bottom: 0; background: url("/water.svg") center / 100% 100% no-repeat; mix-blend-mode: multiply; mask: linear-gradient(to right, transparent, #000 22%, #000 70%, transparent); }
 img { position: absolute; left: 50%; translate: -54%; height: 100%; width: auto; mix-blend-mode: multiply; }
 
 @media (max-aspect-ratio: 1/1) {
-  :root { --height: min(64dvh, (100vw - 2 * var(--padding)) * 297 / 210); --room: 100vw; --bird: calc(100dvh - var(--height) - 3 * var(--padding)); }
+  :root { --room: 100%; --bird: max(38dvh, 250px); }
+  body { display: flex; flex-direction: column; height: auto; min-height: 100dvh; overflow: visible; }
+  main { position: static; width: auto; height: auto; padding: clamp(24px, 7vw, 72px) clamp(20px, 7vw, 72px) 20px; font-size: clamp(17px, 2.500vw, 22px); }
+  h1 { font-size: clamp(23px, 6.400vw, 40px); }
+  figure { position: relative; right: auto; bottom: auto; flex: none; margin: auto 0 var(--padding); }
   img { left: auto; right: 14%; translate: none; }
 }
