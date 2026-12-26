@@ -1,8 +1,0 @@
-use std/json
-
-main : List Text ⇝¹ 𝟙 ✗ Text needs read, print
-  [path] ⇒
-    t    ← path @ read ▷ (✗ e ✗ explained e)
-    json = parse_json t ▷ (json ↦ json; ✗ wrong ✗ explain_json path t wrong)
-    ← json_pretty json ⧺ "\n" @ print
-  _ ⇒ ✗ "usage: show-json file.json\n"
