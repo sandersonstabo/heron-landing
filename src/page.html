@@ -5,53 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Heron, a language of functions and machines</title>
     <meta name="description" content="Heron is a programming language of functions and machines. It compiles itself straight to x86-64 machine code, without LLVM or a garbage collector.">
-    <meta name="theme-color" content="#c8d8d6">
+    <meta name="theme-color" content="#ffffff">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/style.css">
   </head>
   <body>
     <header class=⟨scene : Text⟩>
-      <div class="sky">
-        <div class="intro">
-          <h1>Heron</h1>
-          <p class="lead">A programming language of functions and machines.</p>
-          <p>It compiles itself straight to x86-64 machine code. There is no LLVM, no garbage collector and no <code>unsafe</code>.</p>
-        </div>
+      <div class="intro">
+        <h1>Heron</h1>
+        <p class="lead">A programming language of functions and machines.</p>
+        <p>It compiles itself straight to x86-64 machine code. There is no LLVM, no garbage collector and no <code>unsafe</code>.</p>
       </div>
       <div class="bird" id="bird" aria-hidden="true">
-        <svg viewBox="0 0 640 1132">
-          <defs>
-            <g id="heron">
-              <path class="leg" d="M262 410L268 470L262 566M292 408L304 474L300 566"></path>
-              <path class="neck" d=⟨neck : Text⟩></path>
-              <path class="body" d="M352 300C362 352 330 408 262 420C206 430 150 444 92 478C118 430 140 392 176 352C216 306 292 262 352 300Z"></path>
-              <path class="wing" d="M318 304C322 352 280 392 222 404C176 414 128 436 74 486C96 430 128 380 172 346C214 312 270 288 318 304Z"></path>
-              <path class="plume" d="M214 384C172 400 138 420 108 446M246 366C200 380 160 400 128 424"></path>
-              <g class="head" transform=⟨head : Text⟩>
-                <path class="crest" d="M6 -14C-20 -20 -52 -10 -84 14C-50 0 -22 0 8 -2Z"></path>
-                <path class="skull" d="M-16 4C-16 -14 2 -21 20 -18C32 -16 42 -9 48 -4L48 7C34 16 -14 24 -16 4Z"></path>
-                <path class="crest" d="M-14 -4C0 -20 24 -20 36 -10C20 -10 4 -6 -14 -4Z"></path>
-                <path class="bill" d="M42 -7L146 7L44 9Z"></path>
-                <circle class="eye" cx="30" cy="-4" r="3.500"></circle>
-              </g>
-            </g>
-          </defs>
-          <g class="mirror"><use href="#heron"></use></g>
-          <use href="#heron"></use>
-          <g class="rings"><ellipse cx="534" cy="566" rx="52" ry="8"></ellipse><ellipse cx="534" cy="566" rx="92" ry="15"></ellipse></g>
-        </svg>
+        <img class="stands" src="/stands.svg" width="720" height="1440" alt="">
+        <img class="leans" src="/leans.svg" width="720" height="1440" alt="">
+        <img class="strikes" src="/strikes.svg" width="720" height="1440" alt="">
       </div>
-      <div class="water">
-        <div class="program">
-          ⟨listing : Html⟩
-          <div class="play">
-            <nav aria-label="Send the heron something">
-              <a href=⟨ripple : Text⟩>Send Ripple</a>
-              <a href=⟨shadow : Text⟩>Send Shadow</a>
-            </nav>
-            <p>The bird runs this program. Each click asks the server, which sends <code>hunt</code> everything the bird has seen and draws the last pose it gives.</p>
-          </div>
-        </div>
+      <div class="program">
+        ⟨listing : Html⟩
+        <nav aria-label="Send the heron something">
+          <a href=⟨ripple : Text⟩>Send Ripple</a>
+          <a href=⟨shadow : Text⟩>Send Shadow</a>
+        </nav>
+        <p class="note">The bird runs this program. Each click asks the server, which sends <code>hunt</code> everything the bird has seen and draws the last pose it gives.</p>
       </div>
     </header>
 
@@ -107,7 +83,7 @@
         <div class="words">
           <h2>Not released yet</h2>
           <p>Heron runs on 64-bit x86 Linux only. It has no TLS, no database client and no packages, and its theory is written down but not proved.</p>
-          <p>This site is written in it: one executable that holds the server, the page and the fonts, and sends no JavaScript.</p>
+          <p>This site is written in it: one executable that holds the server, the page, the paintings and the fonts, and sends no JavaScript.</p>
           <p><a href="https://github.com/sandersonstabo/heron-landing">Read the source of this site</a></p>
         </div>
       </section>

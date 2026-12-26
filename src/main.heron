@@ -4,7 +4,12 @@ use listing
 use plain
 use html"page.html" as page
 use plain"style.css" as style
-use plain"pose.css" as poses
+use plain"art/paper.svg" as paper
+use plain"art/edge.svg" as edge
+use plain"art/water.svg" as water
+use plain"art/stands.svg" as stands
+use plain"art/leans.svg" as leans
+use plain"art/strikes.svg" as strikes
 use plain"fonts.css" as fonts
 use plain"icon.svg" as icon
 use std/html
@@ -25,16 +30,25 @@ answered : Request ⇝¹ Response
   request ⇒ ! routed request.path request
 
 routed : Text × Request → Response
-  "/", request     ↦ html_response 200 (landing (header request.query "saw" ▷ (Some words ↦ words; None ↦ "")))
-  "/style.css", _  ↦ kept "text/css; charset=utf-8" (fonts ⧺ style ⧺ poses)
-  "/icon.svg", _   ↦ kept "image/svg+xml" icon
-  _, _             ↦ not_found
+  "/", request       ↦ html_response 200 (landing (header request.query "saw" ▷ (Some words ↦ words; None ↦ "")))
+  "/style.css", _    ↦ kept "text/css; charset=utf-8" (fonts ⧺ style)
+  "/icon.svg", _     ↦ painting icon
+  "/paper.svg", _    ↦ painting paper
+  "/edge.svg", _     ↦ painting edge
+  "/water.svg", _    ↦ painting water
+  "/stands.svg", _   ↦ painting stands
+  "/leans.svg", _    ↦ painting leans
+  "/strikes.svg", _  ↦ painting strikes
+  _, _               ↦ not_found
+
+painting : Text → Response
+  drawing ↦ kept "image/svg+xml" drawing
 
 kept : Text × Text → Response
   kind, body ↦ Response {status = 200, headers = [("content-type", kind), ("cache-control", "max-age=600")], body}
 
 landing : Text → Html
-  words ↦ page ("scene was-" ⧺ pose_name scene.was ⧺ " now-" ⧺ pose_name scene.now) scene.neck scene.head (program scene.rule) (next_after history "ripple") (next_after history "shadow")
+  words ↦ page ("scene was-" ⧺ pose_name scene.was ⧺ " now-" ⧺ pose_name scene.now) (program scene.rule) (next_after history "ripple") (next_after history "shadow")
       where history = seen_from words,
             scene = scene_after history
 
