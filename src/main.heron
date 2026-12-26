@@ -1,3 +1,4 @@
+use chart
 use plain
 use html"page.html" as page
 use plain"style.css" as style
@@ -57,3 +58,6 @@ test file_response
 
 current : Response → Response
   response ↦ response {headers = ("cache-control", "no-cache") ∷ response.headers}
+
+first_build = race [Entry "Heron" 9, Entry "Zig" 528, Entry "Go" 811, Entry "Rust" 938]
+next_build  = race [Entry "Heron" 10, Entry "Rust" 30, Entry "Go" 41, Entry "Zig" 50]
