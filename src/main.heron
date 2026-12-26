@@ -15,6 +15,9 @@ use plain"icon.svg" as icon
 use std/html
 use std/http
 use std/number as numbers
+use std/sha256
+
+File = File {kind : Text, body : Text, mark : Text}
 
 main : List Text ⇝¹ 𝟙 ✗ Text needs listen, accept, receive, send, close, print
   []            ⇒ ⇒ opened "127.0.0.1" 8080
@@ -30,22 +33,46 @@ answered : Request ⇝¹ Response
   request ⇒ ! routed request.path request
 
 routed : Text × Request → Response
-  "/", request       ↦ html_response 200 (landing (header request.query "saw" ▷ (Some words ↦ words; None ↦ "")))
-  "/style.css", _    ↦ kept "text/css; charset=utf-8" (fonts ⧺ style)
-  "/icon.svg", _     ↦ painting icon
-  "/paper.svg", _    ↦ painting paper
-  "/edge.svg", _     ↦ painting edge
-  "/water.svg", _    ↦ painting water
-  "/stands.svg", _   ↦ painting stands
-  "/leans.svg", _    ↦ painting leans
-  "/strikes.svg", _  ↦ painting strikes
-  _, _               ↦ not_found
+  "/", request   ↦ current (html_response 200 (landing (header request.query "saw" ▷ (Some words ↦ words; None ↦ ""))))
+  path, request  ↦ file_at path ▷ (Some file ↦ file_response file (header request.headers "if-none-match"); None ↦ not_found)
 
-painting : Text → Response
-  drawing ↦ kept "image/svg+xml" drawing
+file_at : Text → Maybe File
+  "/page.css"     ↦ Some sheet
+  "/icon.svg"     ↦ Some icon_file
+  "/paper.svg"    ↦ Some paper_file
+  "/edge.svg"     ↦ Some edge_file
+  "/water.svg"    ↦ Some water_file
+  "/stands.svg"   ↦ Some stands_file
+  "/leans.svg"    ↦ Some leans_file
+  "/strikes.svg"  ↦ Some strikes_file
+  _               ↦ None
 
-kept : Text × Text → Response
-  kind, body ↦ Response {status = 200, headers = [("content-type", kind), ("cache-control", "max-age=600")], body}
+sheet        = file "text/css; charset=utf-8" (fonts ⧺ style)
+icon_file    = painting icon
+paper_file   = painting paper
+edge_file    = painting edge
+water_file   = painting water
+stands_file  = painting stands
+leans_file   = painting leans
+strikes_file = painting strikes
+
+painting : Text → File
+  drawing ↦ file "image/svg+xml" drawing
+
+file : Text × Text → File
+  kind, body ↦ File {kind, body, mark = "\"" ⧺ sha256_hex body ⧺ "\""}
+
+file_response : File × Maybe Text → Response
+  File {kind, body, mark}, known ↦ current (Response {status = is_known ▷ (True ↦ 304; False ↦ 200), headers = [("content-type", kind), ("etag", mark)], body = is_known ▷ (True ↦ ""; False ↦ body)})
+      where is_known = known = Some mark
+
+test file_response
+  (File "text/plain" "a" "1", None)      ↦ Response 200 [("cache-control", "no-cache"), ("content-type", "text/plain"), ("etag", "1")] "a"
+  (File "text/plain" "a" "1", Some "1")  ↦ Response 304 [("cache-control", "no-cache"), ("content-type", "text/plain"), ("etag", "1")] ""
+  (File "text/plain" "a" "1", Some "2")  ↦ Response 200 [("cache-control", "no-cache"), ("content-type", "text/plain"), ("etag", "1")] "a"
+
+current : Response → Response
+  response ↦ response {headers = ("cache-control", "no-cache") ∷ response.headers}
 
 landing : Text → Html
   words ↦ page ("scene was-" ⧺ pose_name scene.was ⧺ " now-" ⧺ pose_name scene.now) (program scene.rule) (next_after history "ripple") (next_after history "shadow")
