@@ -67,11 +67,10 @@ page = html⟦<html lang="en">
   <body>
     <main>
       <h1>Heron programming language</h1>
-      <p>Heron is a language of functions and machines. A function can tell you what a line of text means. A machine can read a stream of bytes and tell you where each line ends.</p>
-      <p>Take the request your browser sent for this page. It might arrive in one piece, or the network might split it halfway through a word. A machine remembers how far it got. It can read a byte, change state and wait for the next byte before it has anything to say.</p>
-      <p>Once the server has a complete request, a single function chooses the response. Give it the root path and you get this page. Ask for /heron.svg and you get the bird. The water is a separate painting at /water.svg. Every other path gets a 404.</p>
-      <p>The arrow in <i>Text → Response</i> promises that the function returns an answer for every path. It has no access to files or sockets. The server lists the ports it uses in a <i>needs</i> clause, and the compiler checks that the list is complete.</p>
-      <p>The HTML lives in the same Heron file as the server. The compiler reads the markup, checks the types of the values you put into it and packs both paintings into the executable. You can move that one file to another directory and the bird goes with it.</p>
+      <p>Heron grew out of a wish to write native software with the short feedback loop of a scripting language. The goal is to compile in milliseconds, produce small executables and run at speeds competitive with Rust.</p>
+      <p>In many languages, a function that takes a string and returns a number might also read a file, throw an exception or run forever. In Heron, <i>Text → ℤ</i> promises an integer for every input. Failure and possible nontermination have their own notation. Access to the outside world goes through named ports that appear in the type.</p>
+      <p>Functions describe how values relate. Machines describe how things change over time. Where you might write a loop with a handful of mutable variables, you can name the states of a parser, say what each state accepts and connect its output directly to another machine.</p>
+      <p>Heron gives the compiler a choice that often falls to the programmer. Data is immutable, but the memory holding it can be reused. If you map a function over a list and nobody else needs the original, the compiler can reuse its cells for the result. The same code works when you need both lists.</p>
       <a href="https://github.com/sandersonstabo/heron-landing/blob/main/src/main.heron">View page source ↗</a>
     </main>
     <figure>
