@@ -59,7 +59,7 @@ page = html⟦<html lang="en">
       pre code { white-space: pre; display: block; font-size: inherit; }
       pre {
         background: #ffffff40;
-        border-left: 2px solid #59786b;
+        border-radius: 6px;
         padding: 1rem;
         font-size: clamp(.8rem, 4.8cqi, 1rem);
         overflow-x: auto;
