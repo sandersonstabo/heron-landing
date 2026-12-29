@@ -41,7 +41,7 @@ page = html⟦<html lang="en">
       }
 
       main { width: min(40vw, 30em); padding: 3rem 0 3rem 7vw; }
-      h1 { margin: 0 0 2rem; font-size: 28px; font-weight: 600; line-height: 1.2; }
+      h1 { margin: 0 0 2rem; font-size: 28px; font-weight: 500; line-height: 1.2; }
       p { text-wrap: pretty; }
       a { color: inherit; text-underline-offset: .3em; }
 
