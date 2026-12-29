@@ -1,6 +1,8 @@
 use std/language/html
 use std/protocol/http
 use std/number/integer as numbers
+use "art/heron.svg" as bird
+use "art/water.svg" as water
 
 main : List Text ⇝¹ 𝟙 ✗ Text needs listen, Server, print
   []            ⇒ ⇒ start "127.0.0.1" 8080
@@ -13,7 +15,13 @@ start : Text × ℤ ⇝¹ 𝟙 ✗ Text needs listen, Server, print
     ← (serve host port given respond = answer) ▷ (✗ e ✗ net_explained e)
 
 answer : Request ⇝¹ Response
-  request ⇒ ! (request.path ▷ ("/" ↦ html_response 200 page; _ ↦ not_found))
+  request ⇒ ! route request.path
+
+route : Text → Response
+  "/"           ↦ html_response 200 page
+  "/heron.svg"  ↦ bytes_response 200 "image/svg+xml" (bytes bird)
+  "/water.svg"  ↦ bytes_response 200 "image/svg+xml" (bytes water)
+  _             ↦ not_found
 
 page = html⟦<html lang="en">
   <head>
@@ -23,70 +31,47 @@ page = html⟦<html lang="en">
     <style>
       body {
         margin: 0;
-        background: #faf9f5;
-        color: #142e49;
-        font-family: Georgia, serif;
-      }
-
-      main {
         min-height: 100svh;
-        box-sizing: border-box;
-        padding: 3rem 1rem;
-        display: grid;
-        place-content: center;
-        justify-items: center;
-        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #d1e0d7;
+        color: #192e2b;
+        font: clamp(1.25rem, 2vw, 1.75rem)/1.4 Georgia, serif;
       }
 
-      svg {
-        width: clamp(9rem, 24vw, 14rem);
-        margin-bottom: 1.5rem;
-      }
+      main { padding-left: 10vw; }
+      h1 { margin: 0; font: 400 clamp(5rem, 11vw, 10rem)/1 Georgia, serif; letter-spacing: -.035em; }
+      p { max-width: 23ch; text-wrap: balance; }
+      a { color: inherit; font: 1rem system-ui, sans-serif; text-underline-offset: .3em; }
 
-      h1 {
-        font-size: clamp(5rem, 17vw, 9rem);
-        font-weight: normal;
-        letter-spacing: -0.035em;
-        padding-right: 0.035em;
-        line-height: 1;
+      figure {
         margin: 0;
+        width: 55vw;
+        height: min(85svh, 70vw);
+        background: url(/water.svg) center bottom / 100% 25% no-repeat;
+        mix-blend-mode: multiply;
+        mask-image: linear-gradient(to right, transparent, black 25% 75%, transparent);
       }
 
-      p {
-        font-size: clamp(1.25rem, 3vw, 1.625rem);
-        line-height: 1.4;
-        max-width: 23ch;
-        margin: 1.25rem 0 3rem;
-        text-wrap: balance;
-      }
+      img { display: block; height: 100%; margin: auto; mix-blend-mode: multiply; }
 
-      a {
-        font: 1rem system-ui, sans-serif;
-        color: #235bb5;
-        text-underline-offset: 0.3em;
-      }
-
-      a:hover, a:focus-visible {
-        color: #142e49;
+      @media (max-width: 44rem) {
+        body { flex-direction: column; justify-content: space-evenly; }
+        main { align-self: flex-start; padding: 2rem 8vw; }
+        figure { width: 100%; height: min(54svh, 120vw); }
+        img { margin-right: 10%; }
       }
     </style>
   </head>
   <body>
     <main>
-      <svg viewBox="0 0 240 164" aria-hidden="true">
-        <path fill="#173e86" d="M118 115 10 55 92 78Z"/>
-        <path fill="#497fe0" d="M134 134 43 4 149 88Z"/>
-        <path fill="#255abb" d="M43 4 105 131 134 134Z"/>
-        <path fill="#193e82" d="M15 158 105 115 134 134Z"/>
-        <path fill="#76a5ed" d="M105 115 180 91 134 134Z"/>
-        <path fill="#2259ae" d="M180 91 152 52 134 134Z"/>
-        <path fill="#528be4" d="M152 52 188 31 167 73Z"/>
-        <path fill="#15376a" d="M188 31 202 44 177 53Z"/>
-        <path fill="#d38129" d="M202 44 240 53 177 53Z"/>
-      </svg>
       <h1>Heron</h1>
       <p>A programming language of functions and machines.</p>
       <a href="https://github.com/sandersonstabo/heron-landing/blob/main/src/main.heron">View page source ↗</a>
     </main>
+    <figure>
+      <img src="/heron.svg" alt="An ink painting of a grey heron standing in still water">
+    </figure>
   </body>
 </html>⟧
