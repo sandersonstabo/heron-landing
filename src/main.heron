@@ -28,6 +28,7 @@ page = html⟦<html lang="en">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Heron programming language</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=DM+Serif+Text&amp;display=swap">
     <style>
       body {
         margin: 0;
@@ -37,13 +38,13 @@ page = html⟦<html lang="en">
         justify-content: center;
         background: #d1e0d7;
         color: #192e2b;
-        font: clamp(1.25rem, 2vw, 1.75rem)/1.4 Georgia, serif;
+        font: clamp(1.25rem, 2vw, 1.75rem)/1.4 "DM Serif Text", Georgia, serif;
       }
 
       main { padding-left: 10vw; }
-      h1 { margin: 0; font: 400 clamp(5rem, 11vw, 10rem)/1 Georgia, serif; letter-spacing: -.035em; }
-      p { max-width: 23ch; text-wrap: balance; }
-      a { color: inherit; font: 1rem system-ui, sans-serif; text-underline-offset: .3em; }
+      h1 { margin: 0; font: 400 clamp(5rem, 11vw, 10rem)/1 "DM Serif Display", Georgia, serif; letter-spacing: -.035em; }
+      p { max-width: 13em; text-wrap: balance; }
+      a { color: inherit; font-size: 1.125rem; text-underline-offset: .3em; }
 
       figure {
         margin: 0;
@@ -54,13 +55,13 @@ page = html⟦<html lang="en">
         mask-image: linear-gradient(to right, transparent, black 25% 75%, transparent);
       }
 
-      img { display: block; height: 100%; margin: auto; mix-blend-mode: multiply; }
+      img { display: block; height: 100%; margin: auto; translate: 12% 0; mix-blend-mode: multiply; }
 
       @media (max-width: 44rem) {
         body { flex-direction: column; justify-content: space-evenly; }
         main { align-self: flex-start; padding: 2rem 8vw; }
         figure { width: 100%; height: min(54svh, 120vw); }
-        img { margin-right: 10%; }
+        img { margin-right: 7%; translate: none; }
       }
     </style>
   </head>
