@@ -23,6 +23,17 @@ route : Text → Response
   "/water.svg"  ↦ bytes_response 200 "image/svg+xml" (bytes water)
   _             ↦ not_found
 
+reference : Text × Text × Text × Text × Text → Html
+  id, term, title, url, description ↦ html⟦<button interestfor="⟨id⟩" popovertarget="⟨id⟩" popovertargetaction="show">⟨term⟩</button><span id="⟨id⟩" popover="auto"><a href="⟨url⟩">⟨title⟩ ↗</a>⟨description⟩</span>⟧
+
+mealy = reference "mealy" "George Mealy" "George Mealy" "https://en.wikipedia.org/wiki/George_H._Mealy" "In 1955, American mathematician George Mealy described a machine whose output depends on both its current state and the input it receives."
+
+counting = reference "counting" "reference counting" "Reference counting" "https://en.wikipedia.org/wiki/Reference_counting" "A count tracks how many references to a value remain. When the last one goes away, its storage can be reclaimed."
+
+ownership = reference "ownership" "ownership" "Ownership in Rust" "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html" "Ownership determines who is responsible for a value. Rust makes borrowing explicit in types. Heron infers when a function only needs to borrow an argument."
+
+perceus = reference "perceus" "Perceus" "Perceus" "https://www.microsoft.com/en-us/research/publication/perceus-garbage-free-reference-counting-with-reuse/" "A 2021 paper by Reinking, Xie, de Moura and Leijen describes how a compiler can use precise reference counts to reuse storage in functional programs."
+
 page = html⟦<html lang="en">
   <head>
     <meta charset="utf-8">
@@ -81,6 +92,9 @@ page = html⟦<html lang="en">
       }
 
       figure {
+        position: sticky;
+        align-self: flex-start;
+        top: 7.5svh;
         margin: 0;
         width: 51vw;
         height: min(85svh, 66vw);
@@ -94,7 +108,7 @@ page = html⟦<html lang="en">
       @media (max-width: 44rem) {
         body { flex-direction: column; justify-content: space-evenly; }
         main { width: 84vw; padding: 2rem 0; }
-        figure { width: 100%; height: min(54svh, 120vw); }
+        figure { position: static; width: 100%; height: min(54svh, 120vw); }
         img { margin-right: 7%; translate: none; }
       }
     </style>
@@ -102,14 +116,15 @@ page = html⟦<html lang="en">
   <body>
     <main>
       <h1>Heron programming language</h1>
-      <p>Heron is a statically typed functional programming language that compiles to native code. It combines pure functions and immutable data with state machines inspired by <button interestfor="mealy" popovertarget="mealy" popovertargetaction="show">George Mealy</button>’s work in automata theory. Machines are values in Heron, so you can pass a parser to a function just as you would a number or a list.</p>
-      <aside id="mealy" popover="auto">
-        <a href="https://en.wikipedia.org/wiki/George_H._Mealy">George Mealy ↗</a>
-        In 1955, American mathematician George Mealy described a machine whose output depends on both its current state and the input it receives.
-      </aside>
-      <p>In many languages, a function that takes a string and returns a number might also read a file, throw an exception or run forever. In Heron, <i>Text → ℤ</i> promises an integer for every input. Failure and possible nontermination have their own notation. Access to the outside world goes through named ports that appear in the type.</p>
-      <p>Functions describe how values relate. Machines describe how things change over time. Where you might write a loop with a handful of mutable variables, you can name the states of a parser, say what each state accepts and connect its output directly to another machine.</p>
-      <p>Heron gives the compiler a choice that often falls to the programmer. Data is immutable, but the memory holding it can be reused. If you map a function over a list and nobody else needs the original, the compiler can reuse its cells for the result. The same code works when you need both lists.</p>
+      <p>Heron is a statically typed functional programming language that compiles to native code. It combines pure functions and immutable data with state machines inspired by ⟨mealy⟩’s work in automata theory.</p>
+      <p>Heron is designed for people who write software with AI. An agent can write a program faster than you can read it. How do you know it wrote the program you asked for?</p>
+      <p>Part of the answer is in the types. A function of type <i>Text → ℤ</i> must return an integer for every string. A function that can fail or run forever has a different type. A program that reads a file names the port it uses, even when the read happens several calls away.</p>
+      <p>Functions describe how values relate. Machines describe how state changes as input arrives. A parser, for instance, can remember that it is halfway through a word. You can connect it to a decoder that feeds it one character at a time.</p>
+      <p>Types alone leave plenty of room for mistakes. Ask an AI to sort a list of integers. A function that always returns an empty list has the right type. It even satisfies the law that every pair of neighbouring elements is in order.</p>
+      <p>Heron lets you write laws alongside the program. A second law says that every integer must occur exactly as often in the result as it did in the input. Together, the two laws specify the answer for every list, leaving the agent free to choose the algorithm.</p>
+      <p>To prove a law about lists, Heron can use induction. It checks the empty list, then shows that if the law holds for a shorter list, it still holds after adding one element. That covers every finite list. Heron reports separately when a law has only passed a set of examples. If it finds a counterexample, the agent gets a concrete case to fix.</p>
+      <p>The compiler takes on many of the decisions involved in making the program fast. It infers ⟨ownership⟩ and uses ⟨counting⟩ techniques inspired by ⟨perceus⟩. When you map a function over a list, the compiler can reuse the original cells if nobody else needs them.</p>
+      <p>The compiler itself is written in Heron. It checks the source, translates functions and machines into a small core language, then works out which values can be borrowed or reused. It emits x86-64 instructions directly and links them with the runtime to produce a native executable.</p>
       <a href="https://github.com/sandersonstabo/heron-landing/blob/main/src/main.heron">View page source ↗</a>
     </main>
     <figure>
