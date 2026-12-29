@@ -67,7 +67,7 @@ page = html⟦<html lang="en">
   <body>
     <main>
       <h1>Heron programming language</h1>
-      <p>Heron grew out of a wish to write native software with the short feedback loop of a scripting language. The goal is to compile in milliseconds, produce small executables and run at speeds competitive with Rust.</p>
+      <p>Heron is a statically typed functional programming language that compiles to native code. It combines pure functions and immutable data with state machines inspired by George Mealy’s work in automata theory. Machines are values in Heron, so you can pass a parser to a function just as you would a number or a list.</p>
       <p>In many languages, a function that takes a string and returns a number might also read a file, throw an exception or run forever. In Heron, <i>Text → ℤ</i> promises an integer for every input. Failure and possible nontermination have their own notation. Access to the outside world goes through named ports that appear in the type.</p>
       <p>Functions describe how values relate. Machines describe how things change over time. Where you might write a loop with a handful of mutable variables, you can name the states of a parser, say what each state accepts and connect its output directly to another machine.</p>
       <p>Heron gives the compiler a choice that often falls to the programmer. Data is immutable, but the memory holding it can be reused. If you map a function over a list and nobody else needs the original, the compiler can reuse its cells for the result. The same code works when you need both lists.</p>
