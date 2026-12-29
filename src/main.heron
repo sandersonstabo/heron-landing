@@ -116,15 +116,10 @@ page = html⟦<html lang="en">
   <body>
     <main>
       <h1>Heron programming language</h1>
-      <p>Heron is a statically typed functional programming language that compiles to native code. It combines pure functions and immutable data with state machines inspired by ⟨mealy⟩’s work in automata theory.</p>
-      <p>Heron is designed for people who write software with AI. An agent can write a program faster than you can read it. How do you know it wrote the program you asked for?</p>
-      <p>Part of the answer is in the types. A function of type <i>Text → ℤ</i> must return an integer for every string. A function that can fail or run forever has a different type. A program that reads a file names the port it uses, even when the read happens several calls away.</p>
-      <p>Functions describe how values relate. Machines describe how state changes as input arrives. A parser, for instance, can remember that it is halfway through a word. You can connect it to a decoder that feeds it one character at a time.</p>
-      <p>Types alone leave plenty of room for mistakes. Ask an AI to sort a list of integers. A function that always returns an empty list has the right type. It even satisfies the law that every pair of neighbouring elements is in order.</p>
-      <p>Heron lets you write laws alongside the program. A second law says that every integer must occur exactly as often in the result as it did in the input. Together, the two laws specify the answer for every list, leaving the agent free to choose the algorithm.</p>
-      <p>To prove a law about lists, Heron can use induction. It checks the empty list, then shows that if the law holds for a shorter list, it still holds after adding one element. That covers every finite list. Heron reports separately when a law has only passed a set of examples. If it finds a counterexample, the agent gets a concrete case to fix.</p>
-      <p>The compiler takes on many of the decisions involved in making the program fast. It infers ⟨ownership⟩ and uses ⟨counting⟩ techniques inspired by ⟨perceus⟩. When you map a function over a list, the compiler can reuse the original cells if nobody else needs them.</p>
-      <p>The compiler itself is written in Heron. It checks the source, translates functions and machines into a small core language, then works out which values can be borrowed or reused. It emits x86-64 instructions directly and links them with the runtime to produce a native executable.</p>
+      <p>Heron is a statically typed functional language. It combines pure functions and immutable data with state machines based on the work of ⟨mealy⟩.</p>
+      <p>Types make failure, nontermination and external effects explicit. A function of type <i>Text → ℤ</i> must return an integer for every string.</p>
+      <p>Laws specify properties of a program. Heron can prove them by induction or find counterexamples.</p>
+      <p>Written in Heron, the compiler infers ⟨ownership⟩, applies ⟨counting⟩ techniques from ⟨perceus⟩ and emits native x86‑64 code.</p>
       <a href="https://github.com/sandersonstabo/heron-landing/blob/main/src/main.heron">View page source ↗</a>
     </main>
     <figure>
