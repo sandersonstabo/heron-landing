@@ -28,7 +28,7 @@ page = html⟦<html lang="en">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Heron programming language</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=DM+Serif+Text&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&amp;family=DM+Serif+Display&amp;family=DM+Serif+Text&amp;display=swap">
     <style>
       body {
         margin: 0;
@@ -38,18 +38,19 @@ page = html⟦<html lang="en">
         justify-content: center;
         background: #d1e0d7;
         color: #192e2b;
-        font: clamp(1.25rem, 2vw, 1.75rem)/1.4 "DM Serif Text", Georgia, serif;
+        font: clamp(1rem, 1.3vw, 1.25rem)/1.48 "DM Serif Text", Georgia, serif;
       }
 
-      main { padding-left: 10vw; }
-      h1 { margin: 0; font: 400 clamp(5rem, 11vw, 10rem)/1 "DM Serif Display", Georgia, serif; letter-spacing: -.035em; }
-      p { max-width: 13em; text-wrap: balance; }
-      a { color: inherit; font-size: 1.125rem; text-underline-offset: .3em; }
+      main { width: min(40vw, 30em); padding: 3rem 0 3rem 7vw; }
+      h1 { margin: 0 0 2rem; font: 500 16px/16px "DM Sans", sans-serif; }
+      p { text-wrap: pretty; }
+      h1 + p { font: 1.45em/1.2 "DM Serif Display", Georgia, serif; }
+      a { color: inherit; text-underline-offset: .3em; }
 
       figure {
         margin: 0;
-        width: 55vw;
-        height: min(85svh, 70vw);
+        width: 51vw;
+        height: min(85svh, 66vw);
         background: url(/water.svg) center bottom / 100% 25% no-repeat;
         mix-blend-mode: multiply;
         mask-image: linear-gradient(to right, transparent, black 25% 75%, transparent);
@@ -59,7 +60,7 @@ page = html⟦<html lang="en">
 
       @media (max-width: 44rem) {
         body { flex-direction: column; justify-content: space-evenly; }
-        main { align-self: flex-start; padding: 2rem 8vw; }
+        main { width: 84vw; padding: 2rem 0; }
         figure { width: 100%; height: min(54svh, 120vw); }
         img { margin-right: 7%; translate: none; }
       }
@@ -67,8 +68,12 @@ page = html⟦<html lang="en">
   </head>
   <body>
     <main>
-      <h1>Heron</h1>
-      <p>A programming language of functions and machines.</p>
+      <h1>Heron programming language</h1>
+      <p>Heron is a language of functions and machines. A function can tell you what a line of text means. A machine can read a stream of bytes and tell you where each line ends.</p>
+      <p>Take the request your browser sent for this page. It might arrive in one piece, or the network might split it halfway through a word. A machine remembers how far it got. It can read a byte, change state and wait for the next byte before it has anything to say.</p>
+      <p>Once the server has a complete request, a single function chooses the response. Give it the root path and you get this page. Ask for /heron.svg and you get the bird. The water is a separate painting at /water.svg. Every other path gets a 404.</p>
+      <p>The arrow in <i>Text → Response</i> promises that the function returns an answer for every path. It has no access to files or sockets. The server lists the ports it uses in a <i>needs</i> clause, and the compiler checks that the list is complete.</p>
+      <p>The HTML lives in the same Heron file as the server. The compiler reads the markup, checks the types of the values you put into it and packs both paintings into the executable. You can move that one file to another directory and the bird goes with it.</p>
       <a href="https://github.com/sandersonstabo/heron-landing/blob/main/src/main.heron">View page source ↗</a>
     </main>
     <figure>
