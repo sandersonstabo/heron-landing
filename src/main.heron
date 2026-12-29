@@ -1,6 +1,7 @@
 use std/language/html
 use std/protocol/http
 use std/number/integer as numbers
+use "clamp.heron" as example
 use "art/heron.svg" as bird
 use "art/water.svg" as water
 
@@ -51,9 +52,18 @@ page = html⟦<html lang="en">
         font: 20px/1.48 Georgia, serif;
       }
 
-      main { width: min(40vw, 30em); padding: 3rem 0 3rem 7vw; }
+      main { container-type: inline-size; width: min(40vw, 30em); padding: 3rem 0 3rem 7vw; }
       h1 { margin: 0 0 2rem; font-size: 28px; font-weight: 500; line-height: 1.2; }
       p { text-wrap: pretty; }
+      code { white-space: nowrap; font: .85em/1.45 ui-monospace, monospace; }
+      pre code { white-space: pre; display: block; font-size: inherit; }
+      pre {
+        background: #ffffff40;
+        border-left: 2px solid #59786b;
+        padding: 1rem;
+        font-size: clamp(.8rem, 4.8cqi, 1rem);
+        overflow-x: auto;
+      }
       a { color: inherit; text-underline-offset: .3em; }
       main > a { display: grid; width: fit-content; padding-block: .5rem; }
 
@@ -117,9 +127,10 @@ page = html⟦<html lang="en">
   <body>
     <main>
       <h1>Heron programming language</h1>
-      <p>Heron is a statically typed functional language. It combines pure functions and immutable data with state machines based on the work of ⟨mealy⟩.</p>
-      <p>Types make failure, nontermination and external effects explicit. A function of type <i>Text → ℤ</i> must return an integer for every string.</p>
-      <p>Laws specify properties of a program. Heron can prove them by induction or find counterexamples.</p>
+      <p>Heron is a functional language built around pure functions and state machines. In ⟨mealy⟩’s model, a machine’s state and input determine its output and next state. Heron rejects rules that leave a case uncovered.</p>
+      <p>A law states what a function must do. Here, <code>clamp</code> must return a value within the given bounds.</p>
+      <pre><code>⟨example⟩</code></pre>
+      <p>Heron proves the law for all integers. Remove <code>when lo ≤ hi</code> and it finds a counterexample. For <code>n = 0</code>, <code>lo = 255</code> and <code>hi = 0</code>, no result can satisfy both bounds.</p>
       <p>Written in Heron, the compiler infers ⟨ownership⟩, applies ⟨counting⟩ techniques from ⟨perceus⟩ and emits native x86‑64 code.</p>
       <a href="https://github.com/sandersonstabo/heron" aria-label="Heron on GitHub">
         <svg aria-hidden="true" fill="currentColor" width="24" height="24" viewBox="0 0 24 24"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg>

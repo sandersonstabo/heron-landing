@@ -1,0 +1,10 @@
+clamp : ℤ × ℤ × ℤ → ℤ
+  n, lo, _  ↦ lo   when n < lo
+  n, _, hi  ↦ hi   when n > hi
+  n, _, _   ↦ n
+
+law clamp
+  ∀ n, lo, hi. (
+      lo ≤ clamp n lo hi ∧
+      clamp n lo hi ≤ hi
+      )   when lo ≤ hi
