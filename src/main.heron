@@ -94,42 +94,7 @@ page = html⟦<html lang="en">
       @media (max-width: 44rem) {
         body { flex-direction: column; justify-content: space-evenly; }
         main { width: 84vw; padding: 2rem 0; }
-        button {
-        padding: 0;
-        border: 0;
-        background: none;
-        color: inherit;
-        font: inherit;
-        text-decoration: underline dotted 2px;
-        text-underline-offset: .2em;
-        cursor: pointer;
-        interest-delay-start: .15s;
-      }
-
-      [popover] {
-        box-sizing: border-box;
-        width: min(21rem, 92vw);
-        padding: 1.25rem;
-        border: 1px solid #192e2b33;
-        border-radius: .6rem;
-        color: inherit;
-        background: #f5f8f4;
-        box-shadow: 0 .5rem 1.5rem #192e2b26;
-        font-size: 1rem;
-      }
-
-      [popover] a { display: block; width: fit-content; margin-bottom: .6rem; font-size: 1.2rem; }
-
-      @supports (position-area: bottom) {
-        [popover] {
-          position-area: bottom;
-          position-try-fallbacks: flip-block;
-          margin: .4rem 4vw;
-          justify-self: anchor-center;
-        }
-      }
-
-      figure { width: 100%; height: min(54svh, 120vw); }
+        figure { width: 100%; height: min(54svh, 120vw); }
         img { margin-right: 7%; translate: none; }
       }
     </style>
