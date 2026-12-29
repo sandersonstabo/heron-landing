@@ -28,7 +28,7 @@ page = html⟦<html lang="en">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Heron programming language</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&amp;family=DM+Serif+Display&amp;family=DM+Serif+Text&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&amp;display=swap">
     <style>
       body {
         margin: 0;
@@ -38,13 +38,13 @@ page = html⟦<html lang="en">
         justify-content: center;
         background: #d1e0d7;
         color: #192e2b;
-        font: clamp(1rem, 1.3vw, 1.25rem)/1.48 "DM Serif Text", Georgia, serif;
+        font: clamp(1rem, 1.3vw, 1.25rem)/1.48 Georgia, serif;
       }
 
       main { width: min(40vw, 30em); padding: 3rem 0 3rem 7vw; }
       h1 { margin: 0 0 2rem; font: 500 16px/16px "DM Sans", sans-serif; }
       p { text-wrap: pretty; }
-      h1 + p { font: 1.45em/1.2 "DM Serif Display", Georgia, serif; }
+      h1 + p { font-size: 1.45em; line-height: 1.2; }
       a { color: inherit; text-underline-offset: .3em; }
 
       figure {
