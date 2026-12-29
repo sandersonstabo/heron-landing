@@ -1,63 +1,92 @@
-use chart
-use plain
-use html"page.html" as page
-use plain"style.css" as style
-use plain"art/water.svg" as water
-use plain"art/heron.svg" as heron
-use plain"icon.svg" as icon
-use std/html
-use std/http
-use std/number as numbers
-use std/sha256
+use std/language/html
+use std/protocol/http
+use std/number/integer as numbers
 
-File = File {kind : Text, body : Text, mark : Text}
-
-main : List Text ⇝¹ 𝟙 ✗ Text needs listen, accept, receive, send, close, print
-  []            ⇒ ⇒ opened "127.0.0.1" 8080
-  [host, port]  ⇒ ⇒ opened host (numbers.whole port ▷ (n ↦ n; ✗ _ ✗ "the port must be a whole number\n"))
+main : List Text ⇝¹ 𝟙 ✗ Text needs listen, Server, print
+  []            ⇒ ⇒ start "127.0.0.1" 8080
+  [host, port]  ⇒ ⇒ start host (numbers.whole port ▷ (n ↦ n; ✗ _ ✗ "Expected a port number\n"))
   _             ⇒ ✗ "usage: heron-landing [host port]\n"
 
-opened : Text × ℤ ⇝¹ 𝟙 ✗ Text needs listen, accept, receive, send, close, print
+start : Text × ℤ ⇝¹ 𝟙 ✗ Text needs listen, Server, print
   host, port ⇒
     ← "http://" ⧺ host ⧺ ":" ⧺ decimal port ⧺ "\n" @ print
-    ← (serve host port given respond = answered) ▷ (✗ e ✗ net_explained e)
+    ← (serve host port given respond = answer) ▷ (✗ e ✗ net_explained e)
 
-answered : Request ⇝¹ Response
-  request ⇒ ! routed request.path request
+answer : Request ⇝¹ Response
+  request ⇒ ! (request.path ▷ ("/" ↦ html_response 200 page; _ ↦ not_found))
 
-routed : Text × Request → Response
-  "/", _         ↦ current (html_response 200 page)
-  path, request  ↦ file_at path ▷ (Some file ↦ file_response file (header request.headers "if-none-match"); None ↦ not_found)
+page = html⟦<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Heron programming language</title>
+    <style>
+      body {
+        margin: 0;
+        background: #faf9f5;
+        color: #142e49;
+        font-family: Georgia, serif;
+      }
 
-file_at : Text → Maybe File
-  "/page.css"   ↦ Some sheet
-  "/icon.svg"   ↦ Some icon_file
-  "/water.svg"  ↦ Some water_file
-  "/heron.svg"  ↦ Some heron_file
-  _             ↦ None
+      main {
+        min-height: 100svh;
+        box-sizing: border-box;
+        padding: 3rem 1rem;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        text-align: center;
+      }
 
-sheet      = file "text/css; charset=utf-8" style
-icon_file  = painting icon
-water_file = painting water
-heron_file = painting heron
+      svg {
+        width: clamp(9rem, 24vw, 14rem);
+        margin-bottom: 1.5rem;
+      }
 
-painting : Text → File
-  drawing ↦ file "image/svg+xml" drawing
+      h1 {
+        font-size: clamp(5rem, 17vw, 9rem);
+        font-weight: normal;
+        letter-spacing: -0.035em;
+        padding-right: 0.035em;
+        line-height: 1;
+        margin: 0;
+      }
 
-file : Text × Text → File
-  kind, body ↦ File {kind, body, mark = "\"" ⧺ sha256_hex body ⧺ "\""}
+      p {
+        font-size: clamp(1.25rem, 3vw, 1.625rem);
+        line-height: 1.4;
+        max-width: 23ch;
+        margin: 1.25rem 0 3rem;
+        text-wrap: balance;
+      }
 
-file_response : File × Maybe Text → Response
-  File {kind, body, mark}, known ↦ current (Response {status = is_known ▷ (True ↦ 304; False ↦ 200), headers = [("content-type", kind), ("etag", mark)], body = is_known ▷ (True ↦ ""; False ↦ body)})
-      where is_known = known = Some mark
+      a {
+        font: 1rem system-ui, sans-serif;
+        color: #235bb5;
+        text-underline-offset: 0.3em;
+      }
 
-test file_response
-  (File "text/plain" "a" "1", None)      ↦ Response 200 [("cache-control", "no-cache"), ("content-type", "text/plain"), ("etag", "1")] "a"
-  (File "text/plain" "a" "1", Some "1")  ↦ Response 304 [("cache-control", "no-cache"), ("content-type", "text/plain"), ("etag", "1")] ""
-  (File "text/plain" "a" "1", Some "2")  ↦ Response 200 [("cache-control", "no-cache"), ("content-type", "text/plain"), ("etag", "1")] "a"
-
-current : Response → Response
-  response ↦ response {headers = ("cache-control", "no-cache") ∷ response.headers}
-
-first_build = race [Entry "Heron" 9, Entry "Zig" 528, Entry "Go" 811, Entry "Rust" 938]
-next_build  = race [Entry "Heron" 10, Entry "Rust" 30, Entry "Go" 41, Entry "Zig" 50]
+      a:hover, a:focus-visible {
+        color: #142e49;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg viewBox="0 0 240 164" aria-hidden="true">
+        <path fill="#173e86" d="M118 115 10 55 92 78Z"/>
+        <path fill="#497fe0" d="M134 134 43 4 149 88Z"/>
+        <path fill="#255abb" d="M43 4 105 131 134 134Z"/>
+        <path fill="#193e82" d="M15 158 105 115 134 134Z"/>
+        <path fill="#76a5ed" d="M105 115 180 91 134 134Z"/>
+        <path fill="#2259ae" d="M180 91 152 52 134 134Z"/>
+        <path fill="#528be4" d="M152 52 188 31 167 73Z"/>
+        <path fill="#15376a" d="M188 31 202 44 177 53Z"/>
+        <path fill="#d38129" d="M202 44 240 53 177 53Z"/>
+      </svg>
+      <h1>Heron</h1>
+      <p>A programming language of functions and machines.</p>
+      <a href="https://github.com/sandersonstabo/heron-landing/blob/main/src/main.heron">View page source ↗</a>
+    </main>
+  </body>
+</html>⟧
